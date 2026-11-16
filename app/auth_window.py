@@ -109,7 +109,7 @@ class AuthWindow(QWidget):
         email_label.setAlignment(Qt.AlignCenter)  # Центрируем текст
         
         self.email_input = QLineEdit()
-        self.email_input.setPlaceholderText('Введите Логин')
+        self.email_input.setPlaceholderText('Введите имя пользователя')
         self.email_input.setFixedHeight(40)
         self.email_input.setAlignment(Qt.AlignCenter)  # Центрируем текст в поле
         
