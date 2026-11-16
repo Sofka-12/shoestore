@@ -97,7 +97,7 @@ class MainWindow(QMainWindow):
             from app.products_window import ProductsWindow
             self.products_window = ProductsWindow(self.user_id, self.role)
             self.content_stack.addWidget(self.products_window)
-            print("Окно товаров успешно загружено")
+            print("Окно товаров загружено")
         except Exception as e:
             print(f"Ошибка загрузки окна товаров: {e}")
             # Создаем заглушку
@@ -113,7 +113,7 @@ class MainWindow(QMainWindow):
             from app.orders_window import OrdersWindow
             self.orders_window = OrdersWindow(self.user_id, self.role)
             self.content_stack.addWidget(self.orders_window)
-            print("Окно заказов успешно загружено")
+            print("Окно заказов загружено")
         except Exception as e:
             print(f"Ошибка загрузки окна заказов: {e}")
             # Создаем заглушку
