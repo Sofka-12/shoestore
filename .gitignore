@@ -1,0 +1,25 @@
+# Python (кэш и скомпилированные файлы)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+ENV/
+
+# Среды разработки (PyCharm, VS Code)
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Результаты сборки и логи
+build/
+dist/
+*.egg-info/
+*.log
+
+# Локальные настройки и СЕКРЕТЫ
+config.ini
