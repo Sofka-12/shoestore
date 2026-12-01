@@ -34,7 +34,7 @@ class Database:
             self.cursor = self.connection.cursor()
             print("Подключение к базе данных успешно!")
         except OperationalError as e:
-            print(f"Ошибка подключения: {e}")
+            print(f"Ошибка подключения: {e}. Пожалуйста, проверьте настройки в файле config.ini.")
             self.connection = None
             self.cursor = None
     
