@@ -37,3 +37,17 @@
 - `products` (товары)
 - `orders` (заказы)
 - `users` (пользователи)
+
+## Запуск PostgreSQL через Docker Compose
+Для запуска базы данных используется Docker Compose.
+
+**Предварительные требования:** установленный и запущенный Docker Desktop.
+
+**Инструкция:**
+1. Скопируйте `.env.example` в `.env` и укажите свой пароль в `POSTGRES_PASSWORD`.
+2. Запустите контейнеры: `docker compose up -d`.
+3. Импортируйте базу (из корня проекта):
+   `docker compose cp shoe_store.sql db:/tmp/shoe_store.sql`
+   `docker compose exec db psql -v ON_ERROR_STOP=1 -U shoe_user -d shoe_store -f /tmp/shoe_store.sql`
+4. Приложение подключается к базе по адресу `localhost:5433`.
+5. Для остановки: `docker compose stop`.

@@ -224,7 +224,7 @@ class AuthWindow(QWidget):
         self.open_main_window(None, guest_name, guest_role)
     
     def open_main_window(self, user_id, full_name, role):
-        from main_window import MainWindow
+        from app.main_window import MainWindow
         self.main_window = MainWindow(user_id, full_name, role)
         self.main_window.show()
         self.close()
