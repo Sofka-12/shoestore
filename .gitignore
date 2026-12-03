@@ -8,6 +8,8 @@ venv/
 .venv/
 env/
 ENV/
+.env
+
 
 # Среды разработки (PyCharm, VS Code)
 .idea/
@@ -23,3 +25,5 @@ dist/
 
 # Локальные настройки и СЕКРЕТЫ
 config.ini
+
+backups/
