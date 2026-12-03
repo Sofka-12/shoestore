@@ -51,3 +51,10 @@
    `docker compose exec db psql -v ON_ERROR_STOP=1 -U shoe_user -d shoe_store -f /tmp/shoe_store.sql`
 4. Приложение подключается к базе по адресу `localhost:5433`.
 5. Для остановки: `docker compose stop`.
+
+## Постоянное хранение и сети
+Для сохранения данных базы данных используется именованный том `db_data`. 
+- **Резервное копирование:** `docker compose exec db pg_dump -U shoe_user -d shoe_store -f /tmp/backup.sql`, затем `docker compose cp db:/tmp/backup.sql ./backups/`.
+- **Восстановление:** `docker compose exec db psql -v ON_ERROR_STOP=1 -U shoe_user -d shoe_store -f /tmp/restore.sql`.
+- **Сеть:** Сервисы объединены в пользовательскую сеть `shoe-backend`. Контейнер `db` доступен из Windows по адресу `127.0.0.1:5433`, а из контейнера `db-check` — по имени `db:5432`.
+- **Внимание:** Не выполняйте команду `docker compose down -v`, так как она удаляет именованные тома и приводит к потере данных!
